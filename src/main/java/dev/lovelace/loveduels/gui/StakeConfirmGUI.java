@@ -101,7 +101,10 @@ public final class StakeConfirmGUI extends CustomGUI {
         });
 
         boolean myReady = session.isReady(player.getUniqueId());
-        setItem(22, createReadyButton(myReady, royal), e -> {
+        // 2026-11-30: without the coins for the stake the button says so (status + reason) instead of failing after a click.
+        long stake = session.getMoneyBet();
+        boolean broke = !myReady && stake > 0 && !duelManager.getEconomyBridge().has(player, stake);
+        setItem(22, broke ? createBlockedReadyButton() : createReadyButton(myReady, royal), e -> {
             long need = session.getMoneyBet();
             if (need > 0 && !duelManager.getEconomyBridge().has(player, need)) {
                 dev.lovelace.loveduels.util.Lang.send(player, "gui.stake_confirm.err_no_money");
@@ -167,6 +170,12 @@ public final class StakeConfirmGUI extends CustomGUI {
         return HeadTextures.head(royal ? HeadTextures.CROWN : HeadTextures.COIN,
                 name,
                 CoinFormat.resolveGlyphs(player, lore));
+    }
+
+    private ItemStack createBlockedReadyButton() {
+        return HeadTextures.head(HeadTextures.NOT_READY,
+                dev.lovelace.loveduels.util.Lang.get("gui.stake_confirm.ready_btn_blocked"),
+                dev.lovelace.loveduels.util.Lang.list("gui.stake_confirm.ready_btn_blocked_lore"));
     }
 
     private ItemStack createReadyButton(boolean ready, boolean royal) {
