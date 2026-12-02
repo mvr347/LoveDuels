@@ -32,6 +32,9 @@ public final class StakeConfirmGUI extends CustomGUI {
     private final DuelManager duelManager;
     private final StakeConfirmSession session;
     private int selectedDenomIndex = 0;
+    /** What the ready button currently shows; the watcher rebuilds when the live balance disagrees. */
+    private boolean shownBroke;
+    private org.bukkit.scheduler.BukkitTask balanceWatcher;
 
     public StakeConfirmGUI(Player viewer, DuelManager duelManager, StakeConfirmSession session) {
         super(viewer, 36, dev.lovelace.loveduels.util.Lang.component(
@@ -41,6 +44,36 @@ public final class StakeConfirmGUI extends CustomGUI {
         ));
         this.duelManager = duelManager;
         this.session = session;
+    }
+
+    /** True when the ready button must be blocked: not ready yet and the live balance cannot cover the stake. */
+    private boolean isBroke() {
+        long stake = session.getMoneyBet();
+        return !session.isReady(player.getUniqueId()) && stake > 0
+                && !duelManager.getEconomyBridge().has(player, stake);
+    }
+
+    @Override
+    public void open() {
+        super.open();
+        stopWatcher();
+        // Balance changes (shop sale, trade, payout) fire no event here, so poll the live balance twice a second
+        // and rebuild only when the button state really flips; the click re-check stays as the final guard.
+        balanceWatcher = Bukkit.getScheduler().runTaskTimer(duelManager.getPlugin(), () -> {
+            if (!player.isOnline() || session.isTerminated()
+                    || player.getOpenInventory().getTopInventory().getHolder() != this) {
+                stopWatcher();
+                return;
+            }
+            if (isBroke() != shownBroke) refresh();
+        }, 10L, 10L);
+    }
+
+    private void stopWatcher() {
+        if (balanceWatcher != null) {
+            balanceWatcher.cancel();
+            balanceWatcher = null;
+        }
     }
 
     private long minMoney() {
@@ -103,7 +136,8 @@ public final class StakeConfirmGUI extends CustomGUI {
         boolean myReady = session.isReady(player.getUniqueId());
         // 2026-11-30: without the coins for the stake the button says so (status + reason) instead of failing after a click.
         long stake = session.getMoneyBet();
-        boolean broke = !myReady && stake > 0 && !duelManager.getEconomyBridge().has(player, stake);
+        boolean broke = isBroke();
+        shownBroke = broke;
         setItem(22, broke ? createBlockedReadyButton() : createReadyButton(myReady, royal), e -> {
             long need = session.getMoneyBet();
             if (need > 0 && !duelManager.getEconomyBridge().has(player, need)) {
@@ -199,6 +233,7 @@ public final class StakeConfirmGUI extends CustomGUI {
 
     @Override
     public void handleClose() {
+        stopWatcher();
         if (session.isTerminated()) return;
         if (!session.isReady(session.getPlayer1()) || !session.isReady(session.getPlayer2())) {
             session.cancel(player.getUniqueId());
