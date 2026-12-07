@@ -85,6 +85,7 @@ public final class LoveDuels extends JavaPlugin {
             LoveDuelsAdminCommand cmd = new LoveDuelsAdminCommand(duelManager);
             adminCmd.setExecutor(cmd);
             adminCmd.setTabCompleter(cmd);
+            getServer().getPluginManager().registerEvents(cmd, this);
         }
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
