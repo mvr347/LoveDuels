@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-public final class LoveDuelsAdminCommand implements CommandExecutor, TabCompleter {
+public final class LoveDuelsAdminCommand implements CommandExecutor, TabCompleter, org.bukkit.event.Listener {
 
     private final DuelManager duelManager;
     private final MiniMessage mm = MiniMessage.miniMessage();
@@ -38,6 +38,15 @@ public final class LoveDuelsAdminCommand implements CommandExecutor, TabComplete
 
     public LoveDuelsAdminCommand(DuelManager duelManager) {
         this.duelManager = duelManager;
+    }
+
+    /** A wizard left half-finished by an admin who disconnected would otherwise sit in memory (with a Location) until restart. */
+    @org.bukkit.event.EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        setupSessions.remove(id);
+        combatBound1Points.remove(id);
+        specBound1Points.remove(id);
     }
 
     @Override
