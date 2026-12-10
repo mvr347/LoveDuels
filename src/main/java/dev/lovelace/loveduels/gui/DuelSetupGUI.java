@@ -210,8 +210,10 @@ public final class DuelSetupGUI extends CustomGUI {
             return;
         }
 
+        // Main thread (GUI click): LoveCore bypass lifts cooldowns only, not tickets, arenas or match state.
+        boolean bypass = dev.lovelace.lovecore.api.LoveCore.bypassing(player);
         long cd = duelManager.getCooldownManager().getChallengeRemainingSeconds(player.getUniqueId(),
-                opponent.getUniqueId());
+                opponent.getUniqueId(), bypass);
         if (cd > 0) {
             dev.lovelace.loveduels.util.Lang.send(player, "gui.duel_setup.errors.cooldown", "cd", String.valueOf(cd));
             return;
@@ -231,7 +233,7 @@ public final class DuelSetupGUI extends CustomGUI {
                 dev.lovelace.loveduels.util.Lang.send(player, "gui.duel_setup.errors.royal_active");
                 return;
             }
-            long royalCd = duelManager.getCooldownManager().getRoyalTicketRemainingSeconds(player.getUniqueId());
+            long royalCd = duelManager.getCooldownManager().getRoyalTicketRemainingSeconds(player.getUniqueId(), bypass);
             if (royalCd > 0) {
                 dev.lovelace.loveduels.util.Lang.send(player, "gui.duel_setup.errors.royal_ticket_cd",
                         "cd", dev.lovelace.loveduels.core.CooldownManager.formatDuration(royalCd));
@@ -259,11 +261,11 @@ public final class DuelSetupGUI extends CustomGUI {
         if (royal) {
             consumeRoyalTicket(player);
             duelManager.getCooldownManager().setRoyalTicketCooldown(player.getUniqueId(),
-                    config().getInt("royal_duel.ticket_cooldown_seconds", DEFAULT_TICKET_COOLDOWN));
+                    config().getInt("royal_duel.ticket_cooldown_seconds", DEFAULT_TICKET_COOLDOWN), bypass);
         }
 
         duelManager.getCooldownManager().setChallengeCooldown(player.getUniqueId(), opponent.getUniqueId(),
-                config().getInt("settings.challenge_cooldown_seconds", DEFAULT_CHALLENGE_COOLDOWN));
+                config().getInt("settings.challenge_cooldown_seconds", DEFAULT_CHALLENGE_COOLDOWN), bypass);
 
         DuelBet bet = new DuelBet(effectiveMoney, effectiveHonor);
         DuelRequest req = DuelRequest.of(
