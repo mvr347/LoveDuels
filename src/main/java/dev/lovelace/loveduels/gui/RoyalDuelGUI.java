@@ -27,7 +27,8 @@ public final class RoyalDuelGUI extends CustomGUI {
 
         boolean hasTicket = checkTicket(player);
         boolean serverActive = duelManager.getMatchManager().hasActiveRoyalDuel();
-        long cd = duelManager.getCooldownManager().getRoyalTicketRemainingSeconds(player.getUniqueId());
+        long cd = duelManager.getCooldownManager().getRoyalTicketRemainingSeconds(player.getUniqueId(),
+                dev.lovelace.lovecore.api.LoveCore.bypassing(player));
 
         // Overview Scroll (Slot 20)
         setItem(11, createOverviewItem(), null);

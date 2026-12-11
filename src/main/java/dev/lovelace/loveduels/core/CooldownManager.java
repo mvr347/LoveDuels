@@ -112,6 +112,16 @@ public final class CooldownManager {
         return (diff + 999) / 1000;
     }
 
+    /** Same as above, but a bypassing player (resolved by the caller on the main thread) never waits. */
+    public long getChallengeRemainingSeconds(UUID sender, UUID target, boolean bypass) {
+        return bypass ? 0 : getChallengeRemainingSeconds(sender, target);
+    }
+
+    /** A bypassing player neither waits nor starts a cooldown, so losing bypass later is not punished. */
+    public void setChallengeCooldown(UUID sender, UUID target, long durationSeconds, boolean bypass) {
+        if (!bypass) setChallengeCooldown(sender, target, durationSeconds);
+    }
+
     public void setChallengeCooldown(UUID sender, UUID target, long durationSeconds) {
         if (durationSeconds <= 0) return;
         String key = sender.toString() + ":" + target.toString();
@@ -127,6 +137,14 @@ public final class CooldownManager {
             return 0;
         }
         return (diff + 999) / 1000;
+    }
+
+    public long getRoyalTicketRemainingSeconds(UUID player, boolean bypass) {
+        return bypass ? 0 : getRoyalTicketRemainingSeconds(player);
+    }
+
+    public void setRoyalTicketCooldown(UUID player, long durationSeconds, boolean bypass) {
+        if (!bypass) setRoyalTicketCooldown(player, durationSeconds);
     }
 
     public void setRoyalTicketCooldown(UUID player, long durationSeconds) {

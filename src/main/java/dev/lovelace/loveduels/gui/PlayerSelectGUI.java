@@ -113,7 +113,8 @@ public final class PlayerSelectGUI extends CustomGUI {
     private ItemStack createOpponentHead(Player opp) {
         Component name = dev.lovelace.loveduels.util.Lang.component("gui.player_select.player_card.name", "name", opp.getName());
 
-        long cd = duelManager.getCooldownManager().getChallengeRemainingSeconds(player.getUniqueId(), opp.getUniqueId());
+        long cd = duelManager.getCooldownManager().getChallengeRemainingSeconds(player.getUniqueId(), opp.getUniqueId(),
+                dev.lovelace.lovecore.api.LoveCore.bypassing(player));
         Component cdComp = cd > 0
                 ? dev.lovelace.loveduels.util.Lang.component("gui.player_select.player_card.cooldown", "cd", String.valueOf(cd))
                 : dev.lovelace.loveduels.util.Lang.component("gui.player_select.player_card.ready");
