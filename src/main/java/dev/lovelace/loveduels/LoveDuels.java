@@ -114,6 +114,15 @@ public final class LoveDuels extends JavaPlugin {
         getLogger().info("LoveDuels successfully disabled.");
     }
 
+    /** Read by LoveCore's {@code /menutest} (reflection, no API dependency). */
+    public java.util.Map<String, java.util.function.BiConsumer<org.bukkit.entity.Player, java.util.Set<String>>> menuPreviews() {
+        return dev.lovelace.loveduels.gui.DuelMenuPreviews.previews(this);
+    }
+
+    public java.util.Map<String, java.util.List<String>> menuPreviewStates() {
+        return dev.lovelace.loveduels.gui.DuelMenuPreviews.states();
+    }
+
     public DuelManager getDuelManager() {
         return duelManager;
     }
