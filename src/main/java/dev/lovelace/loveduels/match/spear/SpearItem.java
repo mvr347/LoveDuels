@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Creates and verifies the tournament spear (lance) used in Horse + Spear duels.
- * Uses vanilla Iron Spear (Minecraft 1.21.11+ / 26.x).
+ * Uses vanilla Iron Spear (Minecraft 26.3+).
  */
 public final class SpearItem {
 

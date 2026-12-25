@@ -7,3 +7,5 @@
 - Ветка по умолчанию — `main`.
 
 - **Меню для `/menutest` (LoveCore, 2026-12-21)**: список в `gui/DuelMenuPreviews`, отдаётся `LoveDuels#menuPreviews()`/`menuPreviewStates()`. Подтверждение ставки (`StakeConfirmGUI`) и готовность не добавлены: им нужен живой вызов на дуэль. Открывашка обязана только открывать. Новое меню — добавить в список. Не проверено на живом сервере.
+
+- **Удаляя `@Deprecated`-конструктор, искать вызовы по `new Класс(` с любыми аргументами (2026-12-25).** `RoyalDuelGUI` звал `new PlayerSelectGUI(player, duelManager, true)`, и сборка упала.

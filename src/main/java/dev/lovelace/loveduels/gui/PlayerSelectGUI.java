@@ -46,12 +46,6 @@ public final class PlayerSelectGUI extends CustomGUI {
         this.mode = mode;
     }
 
-    /** @deprecated use ChallengeMode overload */
-    @Deprecated
-    public PlayerSelectGUI(Player player, DuelManager duelManager, boolean royal) {
-        this(player, duelManager, royal ? ChallengeMode.ROYAL : ChallengeMode.NORMAL);
-    }
-
     @Override
     protected void build() {
         applyStandardBorders(true, () -> new ChallengeModeGUI(player, duelManager).open());
