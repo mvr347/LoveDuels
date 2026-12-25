@@ -1,5 +1,6 @@
 package dev.lovelace.loveduels.gui;
 
+import dev.lovelace.loveduels.core.ChallengeMode;
 import dev.lovelace.loveduels.core.DuelManager;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.entity.Player;
@@ -50,7 +51,7 @@ public final class RoyalDuelGUI extends CustomGUI {
                 dev.lovelace.loveduels.util.Lang.send(player, "gui.royal_duel.err_cd", "cd", String.valueOf(cd));
                 return;
             }
-            new PlayerSelectGUI(player, duelManager, true).open();
+            new PlayerSelectGUI(player, duelManager, ChallengeMode.ROYAL).open();
         });
     }
 

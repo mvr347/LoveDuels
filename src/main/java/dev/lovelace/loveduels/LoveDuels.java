@@ -93,7 +93,7 @@ public final class LoveDuels extends JavaPlugin {
             getLogger().info("PlaceholderAPI expansion successfully hooked!");
         }
 
-        getLogger().info("LoveDuels (Paper 1.21.x / Java 25) successfully enabled!");
+        getLogger().info("LoveDuels (Paper 26.3+ / Java 25) successfully enabled!");
     }
 
     @Override
