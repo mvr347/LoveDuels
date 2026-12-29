@@ -32,33 +32,33 @@ public final class HeadTextures {
     // =========================================================================
     // ВСТРОЕННЫЕ ДЕФОЛТЫ (FALLBACK BASE64)
     // =========================================================================
-    public static final String DEFAULT_SWORD = urlToBase64("37aee9a75bf0df7897183015cca0b2d7b79bb3c34ea5424c6794bb4fa95c16bf");
-    public static final String DEFAULT_CHEST = urlToBase64("4481dfe2b2f99e3dece4c347264335f53183f13b18a917ddb72313e9d07463fd");
-    public static final String DEFAULT_CROWN = urlToBase64("7154419ee37848849e40fc3fe7ddb78246a736849a7a41e8e6197fb8b91f43e");
+    public static final String DEFAULT_SWORD = urlToBase64("6ba9b2f06d17785ea8c14294c0e61def247bcc7ecd6e59cc8073a360e7e9ccfa");
+    public static final String DEFAULT_CHEST = urlToBase64("2a7848dfe597995d04e822ac53878a29ed81e1f152848f1823cb3529c47e1cef");
+    public static final String DEFAULT_CROWN = urlToBase64("45587da7fe7336e8ab9f791ea5e2cfc8a827ca959567eb9d53a647babf948d5");
     public static final String DEFAULT_TROPHY = urlToBase64("f57c7e96a802c27080c7f8053814368ea94df864459120e5155718b503c3ed7");
-    public static final String DEFAULT_EYE = urlToBase64("dfcee3a88bb54c0f6ee66b44ac74ff97cd92a08f14ccc17a262371f0aa8921");
+    public static final String DEFAULT_EYE = urlToBase64("adb95737c2b39653dd73191e1f8a9100b21e2269bc888ceada8b11878a92de00");
 
-    public static final String DEFAULT_BOW = urlToBase64("b5ca09bf9211ce6936793cccbcf81c9a5fd5bf155f4e1564f648f5a1848d");
-    public static final String DEFAULT_HORSE = urlToBase64("567a1c8dfca1137784789355754c1b2b32422e77a6ec3c897af183f8abb1a6");
-    public static final String DEFAULT_BACKPACK = urlToBase64("b78ef2e4cf2c41a2d142c9057b16e22cb84e348fcfef798332c67e36d9f1d8e");
+    public static final String DEFAULT_BOW = urlToBase64("d3dac7c3c1e6c9c707b855b8437b135f93f93f92a32d43008232df271f85bea");
+    public static final String DEFAULT_HORSE = urlToBase64("74a73ac8c152d80dbe5624d9ad431c50638c3582968a5bfffddb5acdfc6c8b9a");
+    public static final String DEFAULT_BACKPACK = urlToBase64("58459f3b65b23cfa8c9b144325b9ba81407be9382cd85992ef979cf0e783f6");
 
-    public static final String DEFAULT_COIN = urlToBase64("e36e94f6c0ce32514395a899901852f14e35c34da4470364e281738458b5d");
-    public static final String DEFAULT_STAR = urlToBase64("1fdb1a149bbca8c61bb0e214e85aadf1a3e74ce577945a0bd56f1b55172d13");
+    public static final String DEFAULT_COIN = urlToBase64("e36e94f6c34a35465fce4a90f2e25976389eb9709a12273574ff70fd4daa6852");
+    public static final String DEFAULT_STAR = urlToBase64("3672ff4c81f34569aaa05886b70df058826e8f7e260d791423cb0c096f9a3806");
 
-    public static final String DEFAULT_READY = urlToBase64("a92e31ffb551c0110e96ea2d65fa3a5ff699f5923d318e5f128e1f9b5e76e");
-    public static final String DEFAULT_NOT_READY = urlToBase64("beb588b35d3c8008a2879509b23b361a603b5193952f4c40974f07a4aab47a");
+    public static final String DEFAULT_READY = urlToBase64("930f4537d214d38666e6304e9c851cd6f7e41a0eb7c25049c9d22c8c5f6545df");
+    public static final String DEFAULT_NOT_READY = urlToBase64("beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7");
     public static final String DEFAULT_CONFIRM = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19";
-    public static final String DEFAULT_CANCEL = urlToBase64("bc8614d1094da73169801129b0ff943fa4956314be934171d6111f7144d15f");
+    public static final String DEFAULT_CANCEL = urlToBase64("5a6787ba32564e7c2f3a0ce64498ecbb23b89845e5a66b5cec7736f729ed37");
 
-    public static final String DEFAULT_BACK = urlToBase64("8650e27a93696213bd3a34177d6118b7e28dd719a6b6f0088921b79148dc67f7");
+    public static final String DEFAULT_BACK = urlToBase64("8652e2b936ca8026bd28651d7c9f2819d2e923697734d18dfdb13550f8fdad5f");
     public static final String DEFAULT_CLOSE = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2VkMWFiYTczZjYzOWY0YmM0MmJkNDgxOTZjNzE1MTk3YmUyNzEyYzNiOTYyYzk3ZWJmOWU5ZWQ4ZWZhMDI1In19fQ==";
     public static final String DEFAULT_NO_PLAYERS = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmRkMmViMGM2ZjhhOTU0M2VmNWZkNzI1MjVjYzJmYWIzNTY2M2NkNzA5MTM1ZTQzYjhlMjU3ZGMwYjc1ODk0OCJ9fX0=";
     public static final String DEFAULT_MONEY_BET = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWZkMTA4MzgzZGZhNWIwMmU4NjYzNTYwOTU0MTUyMGU0ZTE1ODk1MmQ2OGMxYzhmOGYyMDBlYzdlODg2NDJkIn19fQ==";
     public static final String DEFAULT_HONOR_BET = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZkZWMyYTA5ODE4NWQ4M2Q5NjUyNGQzMDM0ODA5NTNkZTBkZTY4ZjE1MDJjOTZiMzZhNDExNmU2OWZjMjdkNyJ9fX0=";
     public static final String DEFAULT_SEND_CHALLENGE = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTMwZjQ1MzdkMjE0ZDM4NjY2ZTYzMDRlOWM4NTFjZDZmN2U0MWEwZWI3YzI1MDQ5YzlkMjJjOGM1ZjY1NDVkZiJ9fX0=";
-    public static final String DEFAULT_RESET = urlToBase64("1a6f1ca5bb421d09e863339bf4f9d2d0b67bf5ab5ff9a3a936a6db9d18");
-    public static final String DEFAULT_SCROLL = urlToBase64("b517743015a9951ee19cd8e411b026cc3dbb1e42bfae1bc97e74288b8fa7");
-    public static final String DEFAULT_SKULL = urlToBase64("e5d59ce51e39b7d85c88b9bf92bb3bfa8be80a6b57df332d7ba5ab4ebc8");
+    public static final String DEFAULT_RESET = urlToBase64("93d7a9ee31348a35754383c167fa33abc02e8e68ca2c4a9691400e7fe34b3eb5");
+    public static final String DEFAULT_SCROLL = urlToBase64("777e40bb0b371b3745dfe5ed52033ffcfc8c82feefc25b34bac7aed1ff9ce58f");
+    public static final String DEFAULT_SKULL = urlToBase64("1a0aac80d83ab7aea6487da3d434611ebbc1497960cf1f504774558589329994");
     public static final String DEFAULT_PREVIOUS =
             "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjZkYWI3MjcxZjRmZjA0ZDU0NDAyMTkwNjdhMTA5YjVjMGMxZDFlMDFlYzYwMmMwMDIwNDc2ZjdlYjYxMjE4MCJ9fX0=";
     public static final String DEFAULT_NEXT =
@@ -69,7 +69,7 @@ public final class HeadTextures {
     public static final String DEFAULT_SUMMARY_WIN = urlToBase64("e3e45831c1ea817f7477bcaebfa3d2ee3a936ee8ea2b8bde29006b7e9bdf58");
     public static final String DEFAULT_SUMMARY_DEFEAT = urlToBase64("29da13bf43599dd42f75b6e6548ead40c7ff488b22ef3d931e6c004de1fa978b");
     public static final String DEFAULT_SUMMARY_REMATCH = urlToBase64("d98bf29467e01762245c27faddd95ffac9d2ab63a47b6ca2eba8392f8f937af9");
-    public static final String DEFAULT_CLOCK = urlToBase64("853c80e3c21934e650ef3164cb89547cb0b5cc4ab7cb9345094d4d62b66d48");
+    public static final String DEFAULT_CLOCK = urlToBase64("18ea9b69eb0b0111c21014a2f7562f25647a8495bdb6bf1474bf434cb815ff1e");
 
     // =========================================================================
     // СТАНДАРТНЫЕ КЛЮЧИ (КОНСТАНТЫ) ДЛЯ КОДА
